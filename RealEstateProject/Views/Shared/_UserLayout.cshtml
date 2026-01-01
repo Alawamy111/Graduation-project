@@ -1,0 +1,249 @@
+﻿@*
+    User Layout (New Blue Theme inspired by Middle-East.Realestate)
+    إعداد: سيد محمد - مشروع نظام بيع وشراء العقارات
+*@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Middle-East.RealEstate</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --nav: #2f4762; /* أزرق نافبار */
+            --nav-dark: #263a52;
+            --accent: #0f7a5a; /* أخضر زر بحث */
+            --accent-dark: #0c6248;
+            --text: #1f2a37;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+        }
+
+        * {
+            font-family: "Cairo", sans-serif;
+        }
+
+        body {
+            background: #ffffff;
+            color: var(--text);
+        }
+
+        /* ===== Top Utility Bar (يشبه الأيقونات أعلى الموقع) ===== */
+        .topbar {
+            background: var(--nav);
+            color: #fff;
+            height: 42px;
+            display: flex;
+            align-items: center;
+        }
+
+            .topbar .icon-btn {
+                width: 34px;
+                height: 34px;
+                border-radius: 8px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                color: #fff;
+                opacity: .9;
+                text-decoration: none;
+            }
+
+                .topbar .icon-btn:hover {
+                    opacity: 1;
+                    background: rgba(255,255,255,.08);
+                }
+
+        /* ===== Navbar ===== */
+        .main-nav {
+            background: var(--nav);
+            border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+
+        .brand {
+            color: #fff !important;
+            font-weight: 800;
+            letter-spacing: .2px;
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            text-decoration: none;
+        }
+
+        .brand-badge {
+            width: 10px;
+            height: 10px;
+            background: #22c55e;
+            border-radius: 2px;
+            display: inline-block;
+            transform: rotate(45deg);
+            margin-left: 6px;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,.9) !important;
+            font-weight: 600;
+            padding: .65rem 1rem !important;
+            border-radius: 10px;
+            transition: .2s;
+            white-space: nowrap;
+        }
+
+            .nav-link:hover {
+                background: rgba(255,255,255,.08);
+                color: #fff !important;
+            }
+
+            .nav-link.active {
+                background: rgba(255,255,255,.12);
+                color: #fff !important;
+            }
+
+        /* ===== Buttons ===== */
+        .btn-ghost {
+            border: 1px solid rgba(255,255,255,.35);
+            color: #fff;
+            background: transparent;
+            font-weight: 700;
+            border-radius: 10px;
+            padding: .45rem .9rem;
+        }
+
+            .btn-ghost:hover {
+                background: rgba(255,255,255,.12);
+                border-color: rgba(255,255,255,.55);
+                color: #fff;
+            }
+
+        .btn-accent {
+            background: var(--accent);
+            color: #fff;
+            font-weight: 800;
+            border: none;
+            border-radius: 10px;
+            padding: .45rem .9rem;
+        }
+
+            .btn-accent:hover {
+                background: var(--accent-dark);
+                color: #fff;
+            }
+
+        /* ===== Content wrapper ===== */
+        .page-wrap {
+            min-height: calc(100vh - 120px);
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            border-top: 1px solid var(--border);
+            color: #6b7280;
+            padding: 18px 0;
+            margin-top: 40px;
+            font-size: .95rem;
+            background: #fff;
+        }
+
+        /* Container width like site */
+        .container-wide {
+            max-width: 1180px;
+        }
+    </style>
+
+    @RenderSection("Styles", required: false)
+</head>
+
+<body>
+
+    <!-- Topbar -->
+    <div class="topbar">
+        <div class="container container-wide d-flex justify-content-between align-items-center">
+
+            <!-- يسار: أيقونات (مكانها فقط الآن) -->
+            <div class="d-flex align-items-center gap-2">
+                <a class="icon-btn" href="#" title="العملة">USD</a>
+                <a class="icon-btn" href="#" title="المستخدم">👤</a>
+                <a class="icon-btn" href="#" title="المفضلة">♡</a>
+                <a class="icon-btn" href="#" title="الإحصائيات">📊</a>
+            </div>
+
+            <!-- يمين: أزرار مهمة -->
+            <div class="d-flex align-items-center gap-2">
+                @* زر تغيير اللغة (Placeholder الآن) *@
+                <a class="btn btn-ghost" href="#" title="English">EN</a>
+
+                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-ghost">تسجيل الخروج</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg main-nav">
+        <div class="container container-wide">
+
+            <a class="brand" asp-controller="User" asp-action="Home">
+                <span class="brand-badge"></span>
+                Middle-East.RealEstate
+            </a>
+
+            <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <!-- Links -->
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="User" asp-action="Home">الصفحة الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="User" asp-action="Properties">العقارات</a>
+                    </li>
+
+                    @* زر “بحث على الخريطة” (لا تفتحه على AdvancedSearch) *@
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" title="سنطوره لاحقاً">بحث على الخريطة</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="User" asp-action="Favorites">المفضلة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="User" asp-action="Messages">الرسائل</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="User" asp-action="Profile">الملف الشخصي</a>
+                    </li>
+                </ul>
+
+                <!-- Right Actions -->
+                <div class="d-flex gap-2">
+                    <a class="btn btn-accent" asp-controller="User" asp-action="AddProperty">+ إضافة عقار</a>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="page-wrap">
+        @RenderBody()
+    </main>
+
+    <footer>
+        <div class="container container-wide text-center">
+            © 2025 Middle-East.RealEstate | جميع الحقوق محفوظة.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

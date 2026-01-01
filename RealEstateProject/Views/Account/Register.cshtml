@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "إنشاء حساب جديد";
+}
+
+<div class="container py-5" style="max-width: 450px;">
+    <div class="card shadow p-4">
+        <h3 class="text-center text-success mb-4">🧍‍♂️ إنشاء حساب جديد</h3>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger text-center">@ViewBag.Error</div>
+        }
+
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label fw-bold">البريد الإلكتروني</label>
+                <input type="email" name="email" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">كلمة المرور</label>
+                <input type="password" name="password" class="form-control" required />
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 mt-3">تسجيل</button>
+        </form>
+
+        <div class="text-center mt-3">
+            <a asp-action="Login" class="text-decoration-none">لديك حساب بالفعل؟ تسجيل الدخول</a>
+        </div>
+    </div>
+</div>

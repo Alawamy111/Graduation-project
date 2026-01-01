@@ -1,0 +1,128 @@
+﻿@model RealEstateProject.Models.Property
+@{
+    Layout = "_UserLayout";
+    ViewData["Title"] = "إضافة عقار جديد";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4 p-4">
+        <h3 class="fw-bold text-center text-primary mb-4">🏡 إضافة عقار جديد</h3>
+
+        <!-- 📌 نموذج إضافة العقار -->
+        <form method="post" enctype="multipart/form-data" action="/User/AddProperty">
+            @Html.AntiForgeryToken()
+
+            <div class="row g-3">
+
+                <!-- عنوان العقار -->
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">عنوان العقار:</label>
+                    <input asp-for="Title" class="form-control border-2 rounded-pill" required />
+                </div>
+
+                <!-- المدينة -->
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">المدينة:</label>
+                    <input asp-for="City" class="form-control border-2 rounded-pill" required />
+                </div>
+
+                <!-- المنطقة -->
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">المنطقة / الحي:</label>
+                    <input asp-for="Region" class="form-control border-2 rounded-pill" placeholder="مثال: البركة – الهواري" />
+                </div>
+
+                <!-- السعر -->
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">السعر (د.ل):</label>
+                    <input asp-for="Price" type="number" class="form-control border-2 rounded-pill" required />
+                </div>
+
+                <!-- نوع العقار -->
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">نوع العقار:</label>
+                    <select asp-for="PropertyType" class="form-control border-2 rounded-pill" id="propertyType" onchange="toggleFields()" required>
+                        <option value="">اختر نوع العقار</option>
+                        <option value="House">منزل</option>
+                        <option value="Apartment">شقة</option>
+                        <option value="Villa">فيلا</option>
+                        <option value="Land">أرض</option>
+                    </select>
+                </div>
+
+                <!-- المساحة -->
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">المساحة (م²):</label>
+                    <input asp-for="Area" type="number" class="form-control border-2 rounded-pill" required />
+                </div>
+
+                <!-- =================== حقول المنازل والشقق فقط =================== -->
+
+                <div id="houseFields" style="display:none;">
+
+                    <!-- عدد الغرف -->
+                    <div class="col-md-6 mt-3">
+                        <label class="form-label fw-bold">عدد الغرف:</label>
+                        <input asp-for="Bedrooms" type="number" class="form-control border-2 rounded-pill" />
+                    </div>
+
+                    <!-- عدد الحمامات -->
+                    <div class="col-md-6 mt-3">
+                        <label class="form-label fw-bold">عدد الحمامات:</label>
+                        <input asp-for="Bathrooms" type="number" class="form-control border-2 rounded-pill" />
+                    </div>
+
+                    <!-- موقف سيارات -->
+                    <div class="col-md-6 mt-3">
+                        <label class="form-label fw-bold">هل يوجد موقف سيارات؟</label>
+                        <div class="form-check ms-2">
+                            <input asp-for="HasParking" class="form-check-input" type="checkbox" />
+                            <label class="form-check-label">نعم يوجد موقف</label>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- ============================================================= -->
+                <!-- العنوان الكامل -->
+                <div class="col-12 mt-3">
+                    <label class="form-label fw-bold">العنوان الكامل:</label>
+                    <input asp-for="Address" class="form-control border-2 rounded-pill" required />
+                </div>
+
+                <!-- الوصف -->
+                <div class="col-12">
+                    <label class="form-label fw-bold">الوصف:</label>
+                    <textarea asp-for="Description" rows="4" class="form-control border-2 rounded-4" required></textarea>
+                </div>
+
+                <!-- الصور -->
+                <div class="col-12">
+                    <label class="form-label fw-bold">📸 صور العقار:</label>
+                    <input name="imageFiles" type="file" class="form-control border-2 rounded-pill" multiple />
+                </div>
+
+                <!-- الأزرار -->
+                <div class="col-12 text-center mt-4">
+                    <button type="submit" class="btn btn-primary rounded-pill px-5 fw-bold">💾 حفظ العقار</button>
+                    <a href="/User/Properties" class="btn btn-outline-secondary rounded-pill px-4 ms-2">🔙 العودة</a>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ================= JavaScript لإظهار وإخفاء الحقول ================= -->
+<script>
+    function toggleFields() {
+        var type = document.getElementById("propertyType").value;
+
+        // إذا كان النوع منزل / شقة / فيلا → إظهار الحقول
+        if (type === "House"  type === "Apartment"  type === "Villa") {
+            document.getElementById("houseFields").style.display = "block";
+        }
+        else {
+            document.getElementById("houseFields").style.display = "none";
+        }
+    }
+</script>

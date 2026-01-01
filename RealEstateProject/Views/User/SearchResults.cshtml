@@ -1,0 +1,75 @@
+﻿@model List<RealEstateProject.Models.Property>
+
+@{
+    Layout = "_UserLayout";
+    ViewData["Title"] = "نتائج البحث";
+
+    var vm = ViewBag.SearchVm as RealEstateSystem.Models.ViewModels.PropertySearchVm;
+}
+
+<h3 class="fw-bold mb-4 text-primary">🔍 نتائج البحث</h3>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-warning text-center">
+        لا توجد نتائج مطابقة لبحثك.
+    </div>
+}
+else
+{
+    <p class="text-muted mb-3">
+        عدد النتائج: <strong>@Model.Count</strong>
+    </p>
+
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+
+                    <img src="@(item.PropertyImages.FirstOrDefault()?.ImageUrl
+                                ?? "/images/default-property.jpg")"
+                         class="card-img-top"
+                         style="height:200px;object-fit:cover;" />
+
+                    <div class="card-body d-flex flex-column">
+
+                        <h5 class="fw-bold">@item.Title</h5>
+
+                        <p class="text-muted mb-1">
+                            📍 @item.City
+                            @if (!string.IsNullOrEmpty(item.Region))
+                            {
+                                <span> - @item.Region</span>
+                            }
+                        </p>
+
+                        <div class="mb-2">
+                            <span class="badge bg-info">المساحة: @item.Area م²</span>
+                            @if (item.Bedrooms > 0)
+                            {
+                                <span class="badge bg-secondary">غرف: @item.Bedrooms</span>
+                            }
+                            @if (item.Bathrooms > 0)
+                            {
+                                <span class="badge bg-warning text-dark">حمّامات: @item.Bathrooms</span>
+                            }
+                        </div>
+
+                        <p class="fw-bold text-success mt-2">
+                            💰 @item.Price د.ل
+                        </p>
+
+                        <a asp-controller="User"
+                           asp-action="PropertyDetails"
+                           asp-route-id="@item.PropertyId"
+                           class="btn btn-outline-primary btn-sm mt-auto">
+                            عرض التفاصيل
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

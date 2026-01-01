@@ -1,0 +1,128 @@
+﻿@model RealEstateProject.Models.Property
+@{
+    Layout = "_UserLayout";
+    ViewData["Title"] = "تفاصيل العقار";
+}
+
+@{
+    // 🔐 المستخدم الحالي
+    var currentUserId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+    // ❤️ هل العقار موجود في المفضلة؟
+    bool isFavorite = ViewBag.IsFavorite != null && (bool)ViewBag.IsFavorite;
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4 p-4">
+
+        <h3 class="fw-bold text-primary mb-3">@Model.Title</h3>
+
+        <p class="text-muted"><strong>المدينة:</strong> @Model.City</p>
+        <p><strong>العنوان:</strong> @Model.Address</p>
+
+        @* 🔐 عرض حالة العقار لصاحب العقار فقط *@
+        @if (Model.UserId == currentUserId)
+        {
+            <div class="mt-3">
+                @if (Model.IsApproved)
+                {
+                    <span class="badge bg-success" style="font-size: 1rem;">✔️ العقار معتمد</span>
+                }
+                else
+                {
+                    <span class="badge bg-warning text-dark" style="font-size: 1rem;">⏳ عقارك قيد المراجعة</span>
+                }
+            </div>
+        }
+
+        <p><strong>السعر:</strong> <span class="text-success fw-bold">@Model.Price د.ل</span></p>
+
+        <p class="mt-3"><strong>الوصف:</strong></p>
+        <p class="text-secondary">@Model.Description</p>
+
+        <hr />
+
+        <h5 class="fw-bold mb-3">📸 صور العقار</h5>
+
+        <div class="row g-3">
+            @if (Model.PropertyImages != null && Model.PropertyImages.Any())
+            {
+                foreach (var img in Model.PropertyImages)
+                {
+                    <div class="col-md-4">
+                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                            <img src="@img.ImageUrl"
+                                 class="card-img-top"
+                                 style="height:220px;object-fit:cover;" />
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="alert alert-info text-center">لا توجد صور لهذا العقار.</div>
+            }
+        </div>
+
+        <hr class="my-4" />
+
+        <div class="text-center d-flex justify-content-center gap-3 flex-wrap">
+
+            @if (Model.UserId != currentUserId)
+            {
+            <a asp-controller="User"
+               asp-action="StartConversation"
+               asp-route-propertyId="@Model.PropertyId"
+               asp-route-ownerId="@Model.UserId"
+               class="btn btn-primary px-4 rounded-pill fw-bold">
+                مراسلة المالك
+            </a>
+            }
+
+
+            @* ❤️ زر المفضلة – يظهر للزوار فقط (غير المالك) *@
+            @if (Model.UserId != currentUserId)
+            {
+                if (!isFavorite)
+                {
+                    <!-- ⭐️ العقار غير مضاف -->
+                    <form asp-controller="User" asp-action="AddToFavorites" method="post">
+                        <input type="hidden" name="propertyId" value="@Model.PropertyId" />
+                        <button class="btn btn-outline-danger px-4 rounded-pill fw-bold">
+                            ❤️ إضافة إلى المفضلة
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <!-- ⭐️ العقار مضاف مسبقًا -->
+                    <form asp-controller="User" asp-action="RemoveFavorite" method="post">
+                        <input type="hidden" name="propertyId" value="@Model.PropertyId" />
+                        <button class="btn btn-danger px-4 rounded-pill fw-bold">
+                            ❌ إزالة من المفضلة
+                        </button>
+                    </form>
+                }
+            }
+
+            @* ✏️ أزرار التعديل والحذف للمالك فقط *@
+            @if (Model.UserId == currentUserId)
+            {
+                <a asp-controller="User" asp-action="EditProperty" asp-route-id="@Model.PropertyId"
+                   class="btn btn-warning px-4 rounded-pill fw-bold">
+                    ✏️ تعديل العقار
+                </a>
+
+                <a asp-controller="User" asp-action="DeleteProperty" asp-route-id="@Model.PropertyId"
+                   class="btn btn-danger px-4 rounded-pill fw-bold"
+                   onclick="return confirm('هل أنت متأكد من حذف هذا العقار؟');">
+                    🗑 حذف العقار
+                </a>
+            }<a asp-controller="User" asp-action="Properties"
+                class="btn btn-secondary px-4 rounded-pill fw-bold">
+                🔙 العودة
+            </a>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,192 @@
+﻿body {
+    background-color: #0e0e0e;
+    color: #f1f1f1;
+    font-family: "Cairo", sans-serif;
+    overflow-x: hidden;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    right: 0;
+    top: 0;
+    background: linear-gradient(180deg, #151515, #0d0d0d);
+    box-shadow: -2px 0 15px rgba(255, 215, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transform: translateX(100%);
+    animation: slideIn 0.8s ease forwards;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.sidebar-header {
+    text-align: center;
+    padding: 25px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+    .sidebar-header h3 {
+        color: #FFD700;
+        text-shadow: 0 0 15px #FFD700;
+        font-weight: bold;
+        animation: glow 2s infinite alternate;
+    }
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #FFD700;
+    }
+
+    to {
+        text-shadow: 0 0 25px #ffea00;
+    }
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0;
+    margin-top: 30px;
+}
+
+    .nav-links li {
+        margin: 15px 0;
+    }
+
+    .nav-links a {
+        display: block;
+        color: #f1f1f1;
+        text-decoration: none;
+        padding: 12px 25px;
+        border-right: 3px solid transparent;
+        transition: all 0.4s ease;
+        opacity: 0;
+        transform: translateX(40px);
+        animation: fadeSlideIn 1s ease forwards;
+    }
+
+    .nav-links li:nth-child(1) a {
+        animation-delay: 0.4s;
+    }
+
+    .nav-links li:nth-child(2) a {
+        animation-delay: 0.6s;
+    }
+
+    .nav-links li:nth-child(3) a {
+        animation-delay: 0.8s;
+    }
+
+    .nav-links li:nth-child(4) a {
+        animation-delay: 1s;
+    }
+
+    .nav-links li:nth-child(5) a {
+        animation-delay: 1.2s;
+    }
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.nav-links a:hover, .nav-links a.active {
+    background-color: #1f1f1f;
+    border-right: 3px solid #FFD700;
+    color: #FFD700;
+    transform: scale(1.05);
+}
+
+.nav-links i {
+    margin-left: 10px;
+    transition: transform 0.3s;
+}
+
+.nav-links a:hover i {
+    transform: rotate(-10deg) scale(1.2);
+}
+
+.main-content {
+    margin-right: 260px;
+    padding: 40px;
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+.footer {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #888;
+    padding: 15px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 0;
+    animation: fadeIn 2s ease-in-out forwards;
+    animation-delay: 1.5s;
+}
+
+.logout-btn {
+    background: none;
+    border: none;
+    color: #FFD700;
+    font-weight: bold;
+    text-decoration: underline;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+    .logout-btn:hover {
+        color: #fff;
+        text-shadow: 0 0 8px #FFD700;
+    }
+
+.floating-glow {
+    position: fixed;
+    bottom: 20px;
+    left: 30px;
+    color: #FFD700;
+    opacity: 0.8;
+    animation: float 4s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(0px);
+        opacity: 0.8;
+    }
+
+    to {
+        transform: translateY(-15px);
+        opacity: 1;
+    }
+}

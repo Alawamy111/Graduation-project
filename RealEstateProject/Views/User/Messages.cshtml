@@ -1,0 +1,148 @@
+﻿@model IEnumerable<RealEstateProject.Models.Conversation>
+
+@{
+    Layout = "_UserLayout";
+    ViewData["Title"] = "المحادثات";
+}
+
+<style>
+    .chat-item {
+        background: #1f1f1f;
+        padding: 15px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        margin-bottom: 12px;
+        transition: 0.2s;
+        color: white;
+        position: relative;
+    }
+
+        .chat-item:hover {
+            background: #292929;
+        }
+
+    .chat-avatar {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        overflow: hidden;
+        margin-left: 12px;
+    }
+
+        .chat-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .chat-info {
+        width: 100%;
+    }
+
+    .chat-name {
+        font-size: 17px;
+        font-weight: bold;
+    }
+
+    .chat-email {
+        font-size: 14px;
+        color: #bbbbbb;
+    }
+
+    .chat-lastmsg {
+        margin-top: 4px;
+        font-size: 14px;
+        color: #9f9f9f;
+    }
+
+    .delete-btn {
+        position: absolute;
+        left: 10px;
+        top: 10px;
+    }
+
+    .property-box {
+        background: #2b2b2b;
+        padding: 15px;
+        border-radius: 12px;
+        margin-top: 10px;
+    }
+
+        .property-box img {
+            border-radius: 10px;
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+</style>
+
+<h2 class="text-center mb-4 text-primary">المحادثات 💬</h2>
+
+@if (!Model.Any())
+{
+    <p class="text-center text-muted mt-5">لا توجد محادثات حتى الآن.</p>
+}
+else
+{
+    foreach (var conv in Model)
+    {
+        var currentUserId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        var other = conv.User1Id == currentUserId ? conv.User2 : conv.User1;
+
+        var lastMsg = conv.Messages?.OrderByDescending(m => m.SentAt).FirstOrDefault();
+
+        <div class="chat-item">
+
+            <!-- زر حذف المحادثة -->
+            <form class="delete-btn"
+                  asp-controller="User"
+                  asp-action="DeleteConversation"
+                  method="post"
+                  onsubmit="return confirm('هل أنت متأكد أنك تريد حذف هذه المحادثة بالكامل؟');">
+                <input type="hidden" name="conversationId" value="@conv.ConversationId" />
+                <button type="submit" class="btn btn-danger btn-sm">🗑️</button>
+            </form>
+
+            <!-- رابط الدخول للمحادثة -->
+            <a href="/User/Chat/@conv.ConversationId" style="text-decoration:none; color:white; width:100%;">
+                <div class="chat-avatar">
+                    <img src="/images/default-avatar.png" />
+                </div>
+
+                <div class="chat-info">
+                    <div class="chat-name">@other.FullName</div>
+                    <div class="chat-email">@other.Email</div>
+
+                    <div class="chat-lastmsg">
+                        @(lastMsg != null ? lastMsg.Content : "لا توجد رسائل بعد")
+                    </div>
+
+                    <!-- صندوق العقار -->
+                    @if (conv.PropertyId != null)
+                    {
+                        var prop = other.Properties?.FirstOrDefault(p => p.PropertyId == conv.PropertyId)
+                               ?? conv.User1?.Properties?.FirstOrDefault(p => p.PropertyId == conv.PropertyId);
+
+                        if (prop != null)
+                        {
+                            <div class="property-box">
+                                <img src="@prop.PropertyImages?.FirstOrDefault()?.ImageUrl" />
+
+                                <div class="text-white">@prop.Title</div>
+                                <div class="text-success">السعر: @prop.Price د.ل</div>
+
+                                <a href="/User/PropertyDetails/@prop.PropertyId"
+                                   class="btn btn-primary btn-sm mt-2">
+                                    عرض العقار
+                                </a>
+                            </div>
+                        }
+                    }
+                </div>
+            </a>
+        </div>
+    }
+}

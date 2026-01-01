@@ -1,0 +1,70 @@
+﻿@model IEnumerable<RealEstateProject.Models.Property>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "إدارة العقارات";
+}
+
+<h3 class="fw-bold mb-4 text-primary">🏠 إدارة العقارات</h3>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success text-center fw-bold">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning text-center">لا توجد عقارات حاليًا.</div>
+}
+else
+{
+    <table class="table table-hover table-bordered shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>العنوان</th>
+                <th>المدينة</th>
+                <th>السعر</th>
+                <th>تاريخ الإضافة</th>
+                <th>الحالة</th>
+                <th width="180">الإجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Title</td>
+                    <td>@item.City</td>
+                    <td>@item.Price.ToString("N0") د.ل</td>
+                    <td>@item.CreatedAt.ToString("yyyy/MM/dd")</td>
+                    <td>
+                        @if (item.IsApproved)
+                        {
+                            <span class="badge bg-success">معتمد</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">بانتظار المراجعة</span>
+                        }
+                    </td>
+                    <td class="text-center">
+
+                        <!-- ✔ زر الموافقة -->
+                        <form asp-controller="Admin" asp-action="ApproveProperty" asp-route-id="@item.PropertyId"
+                              method="post" class="d-inline">
+                            <button type="submit" class="btn btn-success btn-sm">✔️ موافقة</button>
+                        </form>
+
+                        <!-- 🗑 زر الحذف -->
+                        <form asp-controller="Admin" asp-action="DeleteProperty" asp-route-id="@item.PropertyId"
+                              method="post" class="d-inline"
+                              onsubmit="return confirm('هل أنت متأكد من حذف هذا العقار؟')">
+                            <button type="submit" class="btn btn-danger btn-sm">🗑 حذف</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

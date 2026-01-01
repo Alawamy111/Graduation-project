@@ -1,0 +1,77 @@
+﻿@model IEnumerable<RealEstateProject.Models.PropertyImage>
+@{
+    Layout = "_UserLayout";
+    ViewData["Title"] = "إدارة صور العقار";
+}
+
+<div class="container mt-5">
+    <h3 class="fw-bold text-primary mb-4 text-center">📸 إدارة صور العقار</h3>
+
+    <!-- ✅ عرض رسائل النجاح أو الخطأ -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success text-center">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger text-center">@TempData["Error"]</div>
+    }
+
+    <!-- ✅ رفع صور جديدة -->
+    <form asp-action="Upload" method="post" enctype="multipart/form-data" class="text-center mb-4">
+        <input type="hidden" name="propertyId" value="@ViewBag.PropertyId" />
+        <div class="mb-3">
+            <input type="file" name="imageFiles" multiple class="form-control form-control-lg border-2 rounded-pill" />
+        </div>
+        <button type="submit" class="btn btn-primary rounded-pill px-4">⬆️ رفع الصور</button>
+    </form>
+
+    <!-- ✅ عرض الصور الحالية -->
+    <div class="row g-4 mt-3">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var img in Model)
+            {
+                <div class="col-md-4 col-sm-6">
+                    <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+                        <img src="@img.ImageUrl" class="card-img-top" style="height:250px; object-fit:cover;" />
+                        <div class="card-body text-center">
+                            @if (img.IsMain)
+                            {
+                                <span class="badge bg-success mb-2">⭐ الصورة الرئيسية</span>
+                            }
+
+                            <form asp-action="SetMainImage" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@img.Id" />
+                                <input type="hidden" name="propertyId" value="@img.PropertyId" />
+                                <button type="submit" class="btn btn-outline-primary btn-sm rounded-pill">
+                                    ⭐ تعيين كصورة رئيسية
+                                </button>
+                            </form>
+
+                            <form asp-action="Delete" method="post" class="d-inline ms-2">
+                                <input type="hidden" name="id" value="@img.Id" />
+                                <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill"
+                                        onclick="return confirm('هل أنت متأكد من حذف هذه الصورة؟')">
+                                    🗑️ حذف
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center">
+                <div class="alert alert-info">لا توجد صور مضافة بعد لهذا العقار.</div>
+            </div>
+        }
+    </div>
+
+    <div class="text-center mt-5">
+        <a asp-controller="Properties" asp-action="Details" asp-route-id="@ViewBag.PropertyId" class="btn btn-outline-secondary rounded-pill px-4">
+            🔙 العودة إلى تفاصيل العقار
+        </a>
+    </div>
+</div>

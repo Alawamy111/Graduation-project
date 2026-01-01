@@ -1,0 +1,162 @@
+﻿@model RealEstateProject.Models.Property
+@{
+    Layout = "_UserLayout";
+    ViewData["Title"] = "تعديل العقار";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4 p-4">
+        <h3 class="fw-bold text-center text-primary mb-4">✏️ تعديل العقار</h3>
+
+        <form asp-controller="User"
+              asp-action="EditProperty"
+              asp-route-id="@Model.PropertyId"
+              method="post"
+              enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.PropertyId)
+
+            <div class="row g-3">
+
+                <!-- نوع العقار -->
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">نوع العقار:</label>
+                    <select id="PropertyType" asp-for="PropertyType" class="form-control border-2 rounded-pill">
+                        <option value="">اختر نوع العقار</option>
+                        <option value="منزل">منزل</option>
+                        <option value="شقة">شقة</option>
+                        <option value="أرض">أرض</option>
+                        <option value="محل">محل</option>
+                        <option value="مزرعة">مزرعة</option>
+                        <option value="مكتب">مكتب</option>
+                    </select>
+                </div>
+
+                <!-- المنطقة / الحي -->
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">المنطقة / الحي:</label>
+                    <input asp-for="Region" class="form-control border-2 rounded-pill" />
+                </div>
+
+                <!-- عدد الغرف -->
+                <div class="col-md-6 conditional-field">
+                    <label class="form-label fw-bold">عدد الغرف:</label>
+                    <input asp-for="Bedrooms" type="number" class="form-control border-2 rounded-pill" />
+                </div>
+
+                <!-- عدد الحمامات -->
+                <div class="col-md-6 conditional-field">
+                    <label class="form-label fw-bold">عدد الحمامات:</label>
+                    <input asp-for="Bathrooms" type="number" class="form-control border-2 rounded-pill" />
+                </div>
+
+                <!-- موقف السيارات -->
+                <div class="col-md-6 conditional-field">
+                    <label class="form-label fw-bold">موقف السيارات:</label>
+                    <select asp-for="HasParking" class="form-control border-2 rounded-pill">
+                        <option value="">اختر</option>
+                        <option value="true">يوجد</option>
+                        <option value="false">لا يوجد</option>
+                    </select>
+                </div>
+
+                <!-- العنوان -->
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">عنوان العقار:</label>
+                    <input asp-for="Title" class="form-control border-2 rounded-pill" />
+                </div>
+
+                <!-- المدينة -->
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">المدينة:</label>
+                    <input asp-for="City" class="form-control border-2 rounded-pill" />
+                </div>
+
+                <!-- السعر -->
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">السعر (د.ل):</label>
+                    <input asp-for="Price" type="number" class="form-control border-2 rounded-pill" />
+                </div>
+
+                <!-- العنوان الكامل -->
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">العنوان الكامل:</label>
+                    <input asp-for="Address" class="form-control border-2 rounded-pill" />
+                </div>
+
+                <!-- الوصف -->
+                <div class="col-12">
+                    <label class="form-label fw-bold">الوصف:</label>
+                    <textarea asp-for="Description" rows="4" class="form-control border-2 rounded-4"></textarea>
+                </div>
+
+                <!-- صور حالية --><div class="col-12">
+                    <label class="form-label fw-bold">📸 الصور الحالية:</label>
+                    <div class="row g-2 mt-2">
+                        @if (Model.PropertyImages != null && Model.PropertyImages.Any())
+                        {
+                            foreach (var img in Model.PropertyImages)
+                            {
+                                <div class="col-md-3 col-sm-4">
+                                    <img src="@img.ImageUrl"
+                                         class="img-fluid rounded-3 shadow-sm"
+                                         style="height:150px;object-fit:cover;" />
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <p class="text-muted">لا توجد صور حالية.</p>
+                        }
+                    </div>
+                </div>
+
+                <!-- إضافة صور جديدة -->
+                <div class="col-12">
+                    <label class="form-label fw-bold">📤 إضافة صور جديدة (اختياري):</label>
+                    <input type="file" name="imageFiles" multiple accept="image/*"
+                           class="form-control border-2 rounded-pill" />
+                </div>
+
+                <!-- الأزرار -->
+                <div class="col-12 text-center mt-4">
+                    <button type="submit" class="btn btn-primary rounded-pill px-5 fw-bold">
+                        💾 حفظ التعديلات
+                    </button>
+                    <a asp-controller="User"
+                       asp-action="PropertyDetails"
+                       asp-route-id="@Model.PropertyId"
+                       class="btn btn-outline-secondary rounded-pill px-4 ms-2">
+                        🔙 إلغاء والعودة
+                    </a>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        // إظهار وإخفاء الحقول بناء على نوع العقار
+        function toggleConditionalFields() {
+            var propertyType = document.getElementById("PropertyType").value;
+            var fields = document.querySelectorAll(".conditional-field");
+
+            if (propertyType === "أرض" || propertyType === "محل") {
+                fields.forEach(f => f.style.display = "none"); // إخفاء
+            } else {
+                fields.forEach(f => f.style.display = "block"); // إظهار
+            }
+        }
+
+        // تفعيل عند تغيير النوع
+        document.getElementById("PropertyType").addEventListener("change", toggleConditionalFields);
+
+        // تفعيل عند تحميل الصفحة (لتجنب مشكلة القيم المحملة مسبقاً)
+        window.addEventListener("load", toggleConditionalFields);
+    </script>
+}

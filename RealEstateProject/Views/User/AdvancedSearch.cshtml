@@ -1,0 +1,132 @@
+﻿@model RealEstateSystem.Models.ViewModels.PropertySearchVm
+
+@{
+    Layout = "_UserLayout";
+    ViewData["Title"] = "البحث المتقدم";
+}
+
+<h2 class="text-center mb-4 text-primary">🔍 البحث المتقدم</h2>
+
+<form method="get" asp-action="SearchResults" asp-controller="User">
+
+    <div class="row">
+
+        <!-- كلمة البحث -->
+        <div class="col-md-6 mb-3">
+            <label>كلمة البحث</label>
+            <input asp-for="Keyword" class="form-control"
+                   placeholder="العنوان، المدينة، الوصف..." />
+        </div>
+
+        <!-- المدينة -->
+        <div class="col-md-6 mb-3">
+            <label>المدينة</label>
+            <input asp-for="City" class="form-control"
+                   placeholder="مثل: بنغازي" />
+        </div>
+
+        <!-- نوع العقار -->
+        <div class="col-md-6 mb-3">
+            <label>نوع العقار</label>
+            <select asp-for="PropertyType" class="form-control" id="PropertyType">
+                <option value="">كل الأنواع</option>
+                <option value="House">منزل</option>
+                <option value="Apartment">شقة</option>
+                <option value="Land">أرض</option>
+                <option value="Villa">فيلا</option>
+                <option value="Shop">محل</option>
+                <option value="Farm">مزرعة</option>
+                <option value="Office">مكتب</option>
+            </select>
+        </div>
+
+        <!-- المنطقة / الحي -->
+        <div class="col-md-6 mb-3">
+            <label>المنطقة / الحي</label>
+            <input asp-for="Region" class="form-control"
+                   placeholder="مثال: وسط المدينة" />
+        </div>
+
+        <!-- السعر الأدنى -->
+        <div class="col-md-6 mb-3">
+            <label>السعر الأدنى</label>
+            <input asp-for="MinPrice" type="number" class="form-control" />
+        </div>
+
+        <!-- السعر الأعلى -->
+        <div class="col-md-6 mb-3">
+            <label>السعر الأعلى</label>
+            <input asp-for="MaxPrice" type="number" class="form-control" />
+        </div>
+
+        <!-- المساحة الدنيا -->
+        <div class="col-md-6 mb-3">
+            <label>المساحة من</label>
+            <input asp-for="MinArea" type="number" step="0.01" class="form-control" />
+        </div>
+
+        <!-- المساحة العليا -->
+        <div class="col-md-6 mb-3">
+            <label>المساحة إلى</label>
+            <input asp-for="MaxArea" type="number" step="0.01" class="form-control" />
+        </div>
+
+        <!-- عدد الغرف -->
+        <div class="col-md-6 mb-3 conditional-field">
+            <label>عدد الغرف</label>
+            <input asp-for="Rooms" type="number" class="form-control" />
+        </div>
+
+        <!-- عدد الحمامات -->
+        <div class="col-md-6 mb-3 conditional-field">
+            <label>عدد الحمامات</label>
+            <input asp-for="Bathrooms" type="number" class="form-control" />
+        </div>
+
+        <!-- موقف السيارات -->
+        <div class="col-md-6 mb-3 conditional-field">
+            <label>موقف السيارات</label>
+            <select asp-for="HasParking" class="form-control">
+                <option value="">كل الخيارات</option>
+                <option value="true">يوجد</option>
+                <option value="false">لا يوجد</option>
+            </select>
+        </div>
+
+        <!-- ترتيب النتائج -->
+        <div class="col-md-6 mb-3">
+            <label>ترتيب النتائج</label>
+            <select asp-for="Sort" class="form-control">
+                <option value="">بدون ترتيب</option>
+                <option value="newest">الأحدث</option>
+                <option value="oldest">الأقدم</option>
+                <option value="lowprice">الأرخص</option>
+                <option value="highprice">الأغلى</option>
+                <option value="bigarea">الأكبر مساحة</option>
+            </select>
+        </div>
+
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100 mt-3">🔎 بحث</button>
+</form>
+
+@section Scripts {
+    <script>
+        function toggleConditionalFields() {
+            var propertyType = document.getElementById("PropertyType").value;
+            var fields = document.querySelectorAll(".conditional-field");
+
+            if (propertyType === "Land" || propertyType === "Shop") {
+                fields.forEach(f => f.style.display = "none");
+            } else {
+                fields.forEach(f => f.style.display = "block");
+            }
+        }
+
+        document.getElementById("PropertyType")
+            .addEventListener("change", toggleConditionalFields);
+
+        window.addEventListener("load", toggleConditionalFields);
+    </script>
+}

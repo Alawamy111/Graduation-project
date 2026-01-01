@@ -1,0 +1,55 @@
+﻿@model IEnumerable<RealEstateProject.Models.Property>
+@{
+    Layout = "_UserLayout";
+    ViewData["Title"] = "المفضلة";
+}
+
+<h3 class="fw-bold mb-4 text-danger text-center">❤️ المفضلة</h3>
+
+<div class="text-center mb-4">
+    <a href="/User/PropertiesList" class="btn btn-primary rounded-pill px-4">
+        🏘️ تصفّح جميع العقارات
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info text-center">قائمة المفضلة فارغة.</div>
+}
+else
+{
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                    <img src="@(
+                        item.PropertyImages.FirstOrDefault()?.ImageUrl
+                        ?? "/images/default-property.jpg"
+                    )" class="card-img-top" style="height:220px;object-fit:cover;" />
+
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold text-primary">@item.Title</h5>
+                        <p class="text-muted">@item.City</p>
+                        <p class="fw-bold text-success">@item.Price د.ل</p>
+
+                        <div class="d-flex justify-content-center gap-2">
+                            <a asp-controller="User" asp-action="PropertyDetails"
+                               asp-route-id="@item.PropertyId"
+                               class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                                👁 عرض
+                            </a>
+
+                            <form asp-controller="User" asp-action="RemoveFavorite" method="post">
+                                <input type="hidden" name="propertyId" value="@item.PropertyId" />
+                                <button class="btn btn-outline-danger btn-sm rounded-pill px-3">
+                                    ❌ إزالة
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,124 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "لوحة التحكم";
+}
+
+<style>
+    body {
+        background: #121212;
+        color: #f1f1f1;
+        font-family: "Cairo", sans-serif;
+    }
+
+    .dashboard-container {
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    .dashboard-title {
+        font-size: 2rem;
+        color: #FFD700;
+        font-weight: bold;
+        margin-bottom: 40px;
+        text-shadow: 0 0 10px #FFD700;
+    }
+
+    .card {
+        background: linear-gradient(145deg, #1a1a1a, #202020);
+        border: none;
+        border-radius: 15px;
+        padding: 25px;
+        color: #f5f5f5;
+        box-shadow: 0 0 10px rgba(255, 215, 0, 0.15);
+        transition: all 0.3s ease-in-out;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .card i {
+            font-size: 45px;
+            margin-bottom: 15px;
+            color: #FFD700;
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            color: #ccc;
+        }
+
+        .card .number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+    .logout-link {
+        color: #FFD700;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+        .logout-link:hover {
+            text-decoration: underline;
+        }
+
+    footer {
+        margin-top: 50px;
+        color: #777;
+    }
+</style>
+
+<div class="dashboard-container">
+    <h2 class="dashboard-title">👑 لوحة تحكم المدير</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-3 mb-4">
+            <div class="card">
+                <i class="bi bi-people-fill"></i>
+                <h3>المستخدمون</h3>
+                <div class="number">@ViewBag.TotalUsers</div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card">
+                <i class="bi bi-house-door-fill"></i>
+                <h3>العقارات</h3>
+                <div class="number">@ViewBag.TotalProperties</div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card">
+                <i class="bi bi-check2-circle"></i>
+                <h3>المعتمدة</h3>
+                <div class="number">@ViewBag.TotalApproved</div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card">
+                <i class="bi bi-hourglass-split"></i>
+                <h3>قيد الانتظار</h3>
+                <div class="number">@ViewBag.TotalPending</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a href="/Account/Logout" class="logout-link">🔒 تسجيل الخروج</a>
+    </div>
+
+    <footer>
+        <p>© 2025 عقاري | تصميم وإدارة <strong>سيد محمد</strong></p>
+    </footer>
+</div>
+
+<!-- استدعاء مكتبة Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">

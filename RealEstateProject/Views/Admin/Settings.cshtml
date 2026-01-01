@@ -1,0 +1,20 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "الإعدادات";
+}
+
+<h3 class="fw-bold text-primary mb-4">⚙️ إعدادات النظام</h3>
+
+<form asp-action="UpdateSettings" method="post" class="card p-4 shadow-sm">
+    <div class="mb-3">
+        <label class="form-label fw-bold">اسم النظام</label>
+        <input type="text" name="SystemName" class="form-control" value="نظام بيع وشراء العقارات" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label fw-bold">عنوان البريد الإلكتروني للدعم</label>
+        <input type="email" name="SupportEmail" class="form-control" value="support@realestate.com" />
+    </div>
+
+    <button type="submit" class="btn btn-primary px-4">💾 حفظ التغييرات</button>
+</form>

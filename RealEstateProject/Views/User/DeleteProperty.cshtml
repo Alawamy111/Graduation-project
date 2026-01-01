@@ -1,0 +1,29 @@
+﻿@model RealEstateProject.Models.Property
+@{
+    Layout = "_UserLayout";
+    ViewData["Title"] = "حذف العقار";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4 p-4 text-center">
+
+        <h3 class="fw-bold text-danger mb-3">🗑 حذف العقار</h3>
+
+        <p class="text-secondary">هل أنت متأكد من أنك تريد حذف هذا العقار؟</p>
+
+        <h4 class="fw-bold text-primary">@Model.Title</h4>
+
+        <form method="post" asp-action="DeleteProperty">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="propertyId" value="@Model.PropertyId" />
+
+            <div class="mt-4 d-flex justify-content-center gap-3">
+                <button type="submit" class="btn btn-danger px-4 rounded-pill fw-bold">🗑 حذف نهائي</button>
+                <a asp-controller="User" asp-action="PropertyDetails" asp-route-id="@Model.PropertyId"
+                   class="btn btn-secondary px-4 rounded-pill fw-bold">
+                    🔙 العودة
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,161 @@
+﻿@using RealEstateSystem.Models.ViewModels
+@model PropertySearchVm
+
+@{
+    Layout = "_UserLayout";
+    ViewData["Title"] = "الرئيسية";
+}
+
+@section Styles {
+    <style>
+        .hero-section {
+            position: relative;
+            background-image: url('/images/hero-realestate.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 520px;
+        }
+
+        .hero-overlay {
+            background: rgba(47,70,104,0.75);
+            position: absolute;
+            inset: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+            text-align: center;
+            padding-top: 140px;
+        }
+
+            .hero-content h1 {
+                font-size: 42px;
+                font-weight: 700;
+            }
+
+            .hero-content p {
+                font-size: 18px;
+                margin-top: 10px;
+            }
+
+        .search-box {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 40px;
+            box-shadow: 0 15px 40px rgba(0,0,0,.15);
+        }
+
+            .search-box .form-control,
+            .search-box .form-select {
+                height: 48px;
+            }
+    </style>
+}
+
+<!-- ================= HERO SECTION ================= -->
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+        <h1>الملكية في الشرق الأوسط</h1>
+        <p>اشترِ • بع • أجّر أفضل العقارات</p>
+
+        <!-- SEARCH FORM -->
+        <form asp-controller="User" asp-action="SearchResults" method="get">
+            <div class="search-box row g-3 align-items-end">
+
+                <div class="col-md-3">
+                    <label class="form-label">المدينة</label>
+                    <input asp-for="City" class="form-control" placeholder="بنغازي، طرابلس..." />
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">السعر</label>
+                    <select class="form-select" asp-for="MaxPrice">
+                        <option value="">أي سعر</option>
+                        <option value="100000">أقل من 100 ألف</option>
+                        <option value="300000">أقل من 300 ألف</option>
+                        <option value="500000">أقل من 500 ألف</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">نوع العقار</label>
+                    <select asp-for="PropertyType" class="form-select">
+                        <option value="">الكل</option>
+                        <option value="Apartment">شقة</option>
+                        <option value="Villa">فيلا</option>
+                        <option value="Land">أرض</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3 d-grid">
+                    <button type="submit" class="btn btn-success btn-lg">
+                        🔍 بحث
+                    </button>
+                </div>
+
+            </div>
+        </form>
+        <!-- زر البحث المتقدم -->
+        <div class="text-center mt-3">
+            <a asp-controller="User"
+               asp-action="AdvancedSearch"
+               class="btn btn-link fw-bold text-white"
+               style="text-decoration:none;">
+                ⚙️ البحث المتقدم
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= PROPERTY LIST ================= -->
+<div class="container my-5">
+
+    <h3 class="fw-bold text-center mb-4">🏠 أحدث العقارات</h3>
+
+    @if (Model?.Results != null && Model.Results.Any())
+    {
+        <div class="row g-4">
+            @foreach (var item in Model.Results)
+            {
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm border-0">
+
+                        <img src="@(item.PropertyImages?.FirstOrDefault()?.ImageUrl
+                                    ?? "/images/default-property.jpg")"
+                             class="card-img-top"
+                             style="height:220px; object-fit:cover;" />
+
+                        <div class="card-body text-center">
+                            <h5 class="fw-bold">@item.Title</h5>
+                            <p class="text-muted">@item.City</p>
+                            <p class="text-success fw-bold">
+                                @item.Price.ToString("N0") د.ل
+                            </p>
+
+                            <a asp-controller="User"
+                               asp-action="PropertyDetails"
+                               asp-route-id="@item.PropertyId"
+                               class="btn btn-outline-primary rounded-pill px-4">
+                                عرض التفاصيل
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            لا توجد عقارات حالياً
+        </div>
+    }
+
+</div>
